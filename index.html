@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodAdmin | Administración</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="FoodAdmin inicio">
+        <span class="brand-icon">F</span>
+        <span>Food<span class="brand-light">Admin</span></span>
+      </a>
+      <p class="sidebar-caption">ADMINISTRACIÓN</p>
+
+      <nav id="side-menu" class="side-menu" aria-label="Menú principal" hidden>
+        <p class="menu-caption">MENÚ PRINCIPAL</p>
+        <button class="tab nav-link is-active" data-panel="dashboard-panel" type="button">
+          <span class="nav-icon">▦</span> Dashboard
+        </button>
+        <button class="tab nav-link" data-panel="categories-panel" type="button">
+          <span class="nav-icon">◆</span> Categorías
+        </button>
+        <button class="tab nav-link" data-panel="products-panel" type="button">
+          <span class="nav-icon">▣</span> Productos
+        </button>
+        <button class="tab nav-link" data-panel="countries-panel" type="button">
+          <span class="nav-icon">◎</span> Países
+        </button>
+        <button class="tab nav-link" data-panel="client-panel" type="button">
+          <span class="nav-icon">♙</span> Registrar cliente
+        </button>
+        <button class="tab nav-link" data-panel="lookups-panel" type="button">
+          <span class="nav-icon">▤</span> Datos para formularios
+        </button>
+      </nav>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Iniciar sesión</h1>
+          <p id="page-subtitle">Accede al panel administrativo de FoodAdmin</p>
+        </div>
+        <div class="topbar-right">
+          <span class="user-icon">●</span>
+          <div class="user-details">
+            <span id="session-label" class="session-label">Sin sesión</span>
+            <span class="user-caption">Cuenta administrativa</span>
+          </div>
+          <button id="logout-button" class="button button-quiet" type="button" hidden>Cerrar sesión</button>
+        </div>
+      </header>
+
+      <main class="page">
+        <section id="login-card" class="card login-card">
+          <div>
+            <p class="eyebrow">ACCESO ADMINISTRADOR</p>
+            <h2>Iniciar sesión</h2>
+            <p class="muted">Necesitas iniciar sesión para administrar productos, categorías y países.</p>
+          </div>
+          <form id="login-form" class="login-form">
+            <label>
+              Correo
+              <input name="email" type="email" autocomplete="username" required>
+            </label>
+            <label>
+              Contraseña
+              <input name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <button class="button button-primary" type="submit">Entrar</button>
+          </form>
+        </section>
+
+        <section id="workspace" hidden>
+          <section id="dashboard-panel" class="tab-panel dashboard-panel">
+            <div class="welcome-banner">
+              <div>
+                <h2>¡Bienvenido al panel administrativo!</h2>
+                <p>Gestiona la información de FoodAdmin desde un solo lugar.</p>
+              </div>
+              <span class="welcome-icon">▣</span>
+            </div>
+
+            <div class="stats-grid">
+              <article class="stat-card">
+                <span class="stat-icon stat-red">◆</span>
+                <div><p>Total de categorías</p><strong id="category-count">0</strong><small>Categorías registradas</small></div>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon stat-blue">◎</span>
+                <div><p>Total de países</p><strong id="country-count">0</strong><small>Países registrados</small></div>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon stat-green">▣</span>
+                <div><p>Total de productos</p><strong id="product-count">0</strong><small>Productos registrados</small></div>
+              </article>
+            </div>
+
+            <div class="activity-heading">
+              <div><h2>Accesos rápidos</h2><p class="muted">Administra la información principal.</p></div>
+              <button id="refresh-button" class="button button-quiet" type="button">Actualizar datos</button>
+            </div>
+            <div class="quick-card">
+              <button class="button button-primary tab" data-panel="categories-panel" type="button">Administrar categorías</button>
+              <button class="button button-quiet tab" data-panel="countries-panel" type="button">Administrar países</button>
+              <button class="button button-quiet tab" data-panel="lookups-panel" type="button">Ver datos para formularios</button>
+            </div>
+          </section>
+
+          <section id="categories-panel" class="tab-panel card data-panel" hidden>
+            <div class="list-heading">
+              <div><h2>Categorías</h2><p class="muted">Ejemplos: Entradas, Platos fuertes y Postres.</p></div>
+              <button class="button button-primary" data-create="category" type="button">+ Nueva categoría</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Nombre</th><th>Descripción</th><th>Acciones</th></tr></thead>
+                <tbody id="categories-body"></tbody>
+              </table>
+            </div>
+            <p id="categories-empty" class="empty-state" hidden>No hay categorías todavía.</p>
+          </section>
+
+          <section id="countries-panel" class="tab-panel card data-panel" hidden>
+            <div class="list-heading">
+              <div><h2>Países</h2><p class="muted">Cada país debe tener un nombre y un código único.</p></div>
+              <button class="button button-primary" data-create="country" type="button">+ Nuevo país</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>País</th><th>Código</th><th>Bandera</th><th>Acciones</th></tr></thead>
+                <tbody id="countries-body"></tbody>
+              </table>
+            </div>
+            <p id="countries-empty" class="empty-state" hidden>No hay países todavía.</p>
+          </section>
+
+          <section id="products-panel" class="tab-panel card data-panel" hidden>
+            <div class="list-heading">
+              <div><h2>Productos</h2><p class="muted">Administra los productos del menú.</p></div>
+              <button class="button button-primary" data-create="product" type="button">+ Nuevo producto</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Producto</th><th>Precio</th><th>País</th><th>Categoría</th><th>Disponible</th><th>Acciones</th></tr></thead>
+                <tbody id="products-body"></tbody>
+              </table>
+            </div>
+            <p id="products-empty" class="empty-state" hidden>No hay productos todavía.</p>
+          </section>
+
+          <section id="client-panel" class="tab-panel card data-panel" hidden>
+            <div class="list-heading">
+              <div><h2>Registrar cliente</h2><p class="muted">La API asigna automáticamente el rol de cliente.</p></div>
+            </div>
+            <form id="client-form" class="client-form">
+              <label>Nombre<input name="name" type="text" maxlength="100" required></label>
+              <label>Correo<input name="email" type="email" autocomplete="email" required></label>
+              <label>Contraseña<input name="password" type="password" minlength="6" autocomplete="new-password" required></label>
+              <label>Teléfono (opcional)<input name="phone" type="tel"></label>
+              <button class="button button-primary" type="submit">Registrar cliente</button>
+            </form>
+          </section>
+
+          <section id="lookups-panel" class="tab-panel card data-panel" hidden>
+            <div class="list-heading">
+              <div><h2>Datos para formularios</h2><p class="muted">Listas consultadas desde la API para relacionar productos.</p></div>
+            </div>
+            <div class="lookup-grid">
+              <label>País del producto<select id="country-lookup"><option value="">Cargando países...</option></select></label>
+              <label>Categoría del producto<select id="category-lookup"><option value="">Cargando categorías...</option></select></label>
+            </div>
+            <p class="help-text">Selecciona un país y una categoría para ver las opciones disponibles.</p>
+          </section>
+        </section>
+
+        <div id="loading" class="loading" hidden><span class="spinner"></span> Consultando la API...</div>
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="record-dialog" class="record-dialog">
+    <form id="record-form" method="dialog">
+      <div class="dialog-heading">
+        <div>
+          <p id="dialog-eyebrow" class="eyebrow">REGISTRO</p>
+          <h2 id="dialog-title">Nuevo registro</h2>
+        </div>
+        <button class="close-button" type="button" data-close aria-label="Cerrar">×</button>
+      </div>
+      <div id="dialog-fields" class="dialog-fields"></div>
+      <div class="dialog-actions">
+        <button class="button button-quiet" type="button" data-close>Cancelar</button>
+        <button id="save-button" class="button button-primary" type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
